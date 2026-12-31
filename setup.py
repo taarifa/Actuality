@@ -1,6 +1,5 @@
 from setuptools import setup
 
-dep_links = ['git+https://github.com/taarifa/TaarifaAPI#egg=TaarifaAPI-dev']
 setup(name='Actuality',
       version='dev',
       description="Real data makes a real difference",
@@ -22,5 +21,7 @@ setup(name='Actuality',
       packages=['actuality'],
       include_package_data=True,
       zip_safe=False,
-      install_requires=['TaarifaAPI==dev', 'Flask-Script==2.0.3'],
-      dependency_links=dep_links)
+      install_requires=[
+          'TaarifaAPI @ git+https://github.com/taarifa/TaarifaAPI.git@5b772a45d1b6e0d75e328f5bc2b28831f8b6a6a9',
+          'Flask-Script==2.0.5'
+      ])

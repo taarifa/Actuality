@@ -116,16 +116,32 @@ angular.module('actualityApp')
           else
             v
 
-        header = '<h5>Vehicle ' + mv.license_plate + ' (<a href="#/movements/' + mv._id + '">Edit</a>)</h5>' +
-                 '<span class="popup-key">Status</span>: ' + mv.status + '<br />' +
-                 '<a href="#/movements/?license_plate=' + mv.license_plate + '">Show movements</a> | ' +
-                 '<a href="#/movements/new?license_plate=' + mv.license_plate + '">Submit report</a>' +
+        escapeHtml = (v) ->
+          String(v)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&#34;')
+            .replace(/'/g, '&#39;')
+
+        encodeParam = (v) ->
+          encodeURIComponent(String(v))
+
+        licensePlate = escapeHtml(mv.license_plate)
+        movementId = encodeParam(mv._id)
+        licensePlateParam = encodeParam(mv.license_plate)
+        status = escapeHtml(mv.status)
+
+        header = '<h5>Vehicle ' + licensePlate + ' (<a href="#/movements/' + movementId + '">Edit</a>)</h5>' +
+                 '<span class="popup-key">Status</span>: ' + status + '<br />' +
+                 '<a href="#/movements/?license_plate=' + licensePlateParam + '">Show movements</a> | ' +
+                 '<a href="#/movements/new?license_plate=' + licensePlateParam + '">Submit report</a>' +
                  '<hr style="margin-top:10px; margin-bottom: 10px;" />'
 
         # FIXME: can't this be offloaded to angular somehow?
         fields = _.keys(mv).sort().map((k) ->
-            '<span class="popup-key">' + cleanKey(k) + '</span>: ' +
-            '<span class="popup-value">' + String(cleanValue(k,mv[k])) + '</span>'
+            '<span class="popup-key">' + escapeHtml(cleanKey(k)) + '</span>: ' +
+            '<span class="popup-value">' + escapeHtml(cleanValue(k,mv[k])) + '</span>'
           ).join('<br />')
 
         html = '<div class="popup">' + header + fields + '</div>'
